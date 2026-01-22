@@ -38,7 +38,7 @@ function AdminEditPostPage({params}: { params: Promise<{ id: string }> }) {
     const getPostById = async (id: any) => {
         try {
 
-            const res = await fetch(`http://localhost:3000/api/totalposts/${id}`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/totalposts/${id}`, {
                 method: "GET",
                 cache: "no-store"
             })

@@ -51,7 +51,7 @@ function AdminPage() {
   const getTotalPosts = async () => {
     try {
 
-      const res = await fetch("http://localhost:3000/api/totalposts", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/totalposts`, {
         cache: "no-store"
       })
 
