@@ -35,7 +35,7 @@ function EditPage({params}: { params: Promise<{ id: string }> }) {
     const getPostsById = async (id: any) => {
         try {
             //ดึงข้อมูลpostโดยเข้าถึงทางid
-            const res = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/posts${id}`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/posts/${id}`, {
                 method: "GET",
                 cache: "no-store"
             })

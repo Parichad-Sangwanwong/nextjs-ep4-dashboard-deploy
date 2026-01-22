@@ -1,9 +1,9 @@
 import { connectMongoDB } from "../../../../../lib/mongodb";
 import User from "../../../../../models/user";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 
-export async function GET(req: any, {params}: any) {
+export async function GET(req: NextRequest, {params}: any) {
 
     const {id} = await params;
     await connectMongoDB();
@@ -12,7 +12,7 @@ export async function GET(req: any, {params}: any) {
     
 }
 
-export async function PUT(req: any, {params}: any) {
+export async function PUT(req: Request, {params}: any) {
 
     const {id} = await params;
     const {newName: name, newEmail: email, newPassword: password} = await req.json();

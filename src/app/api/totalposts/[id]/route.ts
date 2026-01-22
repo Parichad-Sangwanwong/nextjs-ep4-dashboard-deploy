@@ -1,16 +1,16 @@
 import Post from "../../../../../models/post";
 import { connectMongoDB } from "../../../../../lib/mongodb";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 
-export async function GET(req: any, {params}: any) {
+export async function GET(req: NextRequest, {params}: any) {
     const {id} = await params;
     await connectMongoDB();
     const post = await Post.findOne({_id: id});
     return NextResponse.json({post}, {status: 200});
 }
 
-export async function PUT(req: any, {params}: any) {
+export async function PUT(req: Request, {params}: any) {
 
     const {id} = await params;
     const {newTitle: title, newImg: img, newContent: content} = await req.json();

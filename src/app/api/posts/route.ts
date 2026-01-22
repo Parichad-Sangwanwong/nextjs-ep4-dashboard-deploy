@@ -1,8 +1,8 @@
 import { connectMongoDB } from "../../../../lib/mongodb";
 import Post from "../../../../models/post";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function POST(req : any) {
+export async function POST(req : Request) {
     //รับค่ามา แล้วแปลงข้อมูลเป็นjavascript
     const {title, img, content, userEmail} = await req.json();
     //เชื่อมต่อฐานข้อมูล
@@ -12,7 +12,7 @@ export async function POST(req : any) {
     return NextResponse.json({message: "Post created"}, {status: 201});
 }
 
-export async function GET(req: any) {
+export async function GET(req: NextRequest) {
     //เอาemailไปmatchข้อมูลในฐานข้อมูลว่าpostนั้นตรงกับuseremailคนไหนถ้าตรงก็ดึงข้อมูลpostมา
     //get("email") คือรับค่าที่ยิงมาจาก welcome/page.ts
     const userEmail = req.nextUrl.searchParams.get("email");
@@ -22,7 +22,7 @@ export async function GET(req: any) {
     return NextResponse.json({posts});
 }
 
-export async function DELETE(req: any) {
+export async function DELETE(req: Request) {
 
     //สร้างตัวแปรเพื่อรับค่าid
     const id = req.nextUrl.searchParams.get("id");

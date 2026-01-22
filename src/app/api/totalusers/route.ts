@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { connectMongoDB } from "../../../../lib/mongodb";
 import User from "../../../../models/user";
 
@@ -10,7 +10,7 @@ export async function GET() {
     return NextResponse.json({totalUsers});
 }
 
-export async function DELETE (req: any) {
+export async function DELETE (req: NextRequest) {
     const id = req.nextUrl.searchParams.get("id");
     await connectMongoDB();
     await User.findByIdAndDelete(id);

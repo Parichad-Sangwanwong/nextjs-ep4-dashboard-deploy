@@ -1,9 +1,9 @@
 import { connectMongoDB } from "../../../../../lib/mongodb";
 import Post from "../../../../../models/post";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 // รับค่า req params
-export async function GET(req: any, { params }: any) {
+export async function GET(req: NextRequest, { params }: any) {
 
     const { id } = await params; 
     
@@ -15,7 +15,7 @@ export async function GET(req: any, { params }: any) {
     return NextResponse.json({ post }, { status: 200 })
 }
 
-export async function PUT(req: any, { params }: any) {
+export async function PUT(req: Request, { params }: any) {
 
     const { id } = await params; 
     
