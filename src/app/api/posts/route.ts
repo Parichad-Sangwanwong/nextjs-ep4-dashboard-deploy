@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({posts});
 }
 
-export async function DELETE(req: Request) {
+export async function DELETE(req: NextRequest) {
 
     //สร้างตัวแปรเพื่อรับค่าid
     const id = req.nextUrl.searchParams.get("id");
